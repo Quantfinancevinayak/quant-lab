@@ -1,9 +1,18 @@
+import os
+from dotenv import load_dotenv
 class DatabaseConnector:
 
-    def __init__(self, database, password):
-        self.database = database
-        self.password = password
-        self.conn = None
+    def __init__(self):
+
+        self.configure()
+
+    def configure(self):
+        load_dotenv()
+
+        self.databasename=os.dotenv("POSTGRES_DATABASENAME")
+
+        self.password=os.dotenv("POSTGRES_PAS")
+
 
     def initialize(self):
         import psycopg2
@@ -54,7 +63,6 @@ class DatabaseConnector:
 test=DatabaseConnector(database='quantdb',password='vinayak@123')
 
 test.initialize()
-test.ticker_initializer()
 
 
 
