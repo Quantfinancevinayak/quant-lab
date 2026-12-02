@@ -20,7 +20,7 @@ class dataloader:
 
     def ticker(self):
 
-        self.connecter=DatabaseConnector(database='quantdb',password='vinayak@123')
+        self.connecter=DatabaseConnector()
         self.connecter.initialize()
         cursor=self.connecter.conn.cursor()
 
@@ -116,7 +116,7 @@ store=dataloader()
 print('2 started')
 store.ticker()
 print('3 started')
-store.api_initialize()         
+store.api_initialize()        
 
 
 

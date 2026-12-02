@@ -4,14 +4,12 @@ class DatabaseConnector:
 
     def __init__(self):
 
-        self.configure()
 
-    def configure(self):
-        load_dotenv()
+        load_dotenv(dotenv_path="/home/vinayak-chaurasia/Codes/quant-trading-platform/quant-lab/cred.env", override=True)
 
-        self.databasename=os.dotenv("POSTGRES_DATABASENAME")
+        self.databasename=os.getenv("POSTGRES_DATABASENAME")
 
-        self.password=os.dotenv("POSTGRES_PAS")
+        self.password=os.getenv("POSTGRES_PASSWORD")
 
 
     def initialize(self):
@@ -19,13 +17,13 @@ class DatabaseConnector:
 
         self.conn = psycopg2.connect(
             host="127.0.0.1",
-            database=self.database,
+            database=self.databasename,
             port=5432,
             user="postgres",
             password=self.password
         )
 
-        print(f"Database connected successfully: {self.database}")
+        print(f"Database connected successfully")
 
     def ticker_initializer(self):
 
@@ -60,7 +58,7 @@ class DatabaseConnector:
         print("ALL TICKERS FETCHED SUCCESSFULLY")
 
 
-test=DatabaseConnector(database='quantdb',password='vinayak@123')
+test=DatabaseConnector()
 
 test.initialize()
 
